@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reservas Punta Lara</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b0f13;
+      color: #fff;
+    }
+
+    .box {
+      max-width: 420px;
+      margin: 40px auto;
+      padding: 25px;
+      background: linear-gradient(135deg, #111820, #0b0f13);
+      border: 1px solid rgba(212,175,55,.35);
+      border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.45);
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #fff8e7;
+      font-family: Georgia, serif;
+    }
+
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: bold;
+      color: #d4af37;
+      font-size: 13px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 12px;
+      border: none;
+      background: #1d252d;
+      color: #fff;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>Reservá en Punta Lara</h1>
+  <p>Completá tus datos y te contactamos por WhatsApp para confirmar disponibilidad.</p>
+
+  <label>Nombre</label>
+  <input id="nombre" placeholder="Tu nombre">
+
+  <label>Fecha de entrada</label>
+  <input id="entrada" type="date">
+
+  <label>Fecha de salida</label>
+  <input id="salida" type="date">
+
+  <label>Cantidad de personas</label>
+  <input id="personas" type="number" min="1" placeholder="Ej: 2">
+
+  <label>Tipo de alojamiento</label>
+  <select id="tipo">
+    <option>Habitación</option>
+    <option>Departamento</option>
+    <option>Consulta general</option>
+  </select>
+
+  <label>Comentario</label>
+  <textarea id="comentario" rows="3" placeholder="Ej: consulto por cochera, desayuno, horarios..."></textarea>
+
+  <button onclick="enviarWhatsApp()">Enviar consulta por WhatsApp</button>
+</div>
+
+<script>
+function enviarWhatsApp() {
+  const telefono = "5491154672153";
+
+  const nombre = document.getElementById("nombre").value;
+  const entrada = document.getElementById("entrada").value;
+  const salida = document.getElementById("salida").value;
+  const personas = document.getElementById("personas").value;
+  const tipo = document.getElementById("tipo").value;
+  const comentario = document.getElementById("comentario").value;
+
+  const mensaje =
+`Hola, quiero consultar una reserva en Punta Lara.
+
+Nombre: ${nombre}
+Entrada: ${entrada}
+Salida: ${salida}
+Personas: ${personas}
+Tipo: ${tipo}
+Comentario: ${comentario}`;
+
+  window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`, "_blank");
+}
+</script>
+
+</body>
+</html>
